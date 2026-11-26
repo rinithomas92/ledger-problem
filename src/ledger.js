@@ -1,5 +1,6 @@
 class Ledger {
-  // Each ledger has its own wallet list.
+  // PROBLEM 3
+  // Keep wallets separate for each ledger.
   #wallets = [];
 
   constructor(admin = "admin") {
@@ -8,7 +9,6 @@ class Ledger {
   }
 
   findWallet(walletId) {
-    // Search only this ledger's wallets.
     for (const row of this.#wallets) {
       if (row.id === walletId || String(row.id).toLowerCase() === String(walletId).toLowerCase()) {
         return row;
@@ -24,10 +24,10 @@ class Ledger {
   allowance(walletId) {
     const row = this.findWallet(walletId);
     if (!row) {
-      // null means the wallet is not listed.
+      // PROBLEM 3
+      // A missing wallet is different from one with no allowance left.
       return null;
     }
-    // A listed wallet can have zero allowance.
     return row.allowance;
   }
 
