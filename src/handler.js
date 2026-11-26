@@ -39,8 +39,8 @@ function handle(action, payload) {
   }
 
   if (action === "allowance") {
+    // Return null for missing wallets, or their remaining allowance.
     return ledger.allowance(payload.wallet);
-    // PROBLEM 3
   }
 
   return null;
